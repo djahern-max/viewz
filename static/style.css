@@ -1,0 +1,137 @@
+:root {
+  color-scheme: dark;
+  --bg: #0f1216;
+  --panel: #171b21;
+  --border: #2a303a;
+  --text: #d7dce4;
+  --muted: #7d8695;
+  --folder: #7fb4ff;
+  --hover: #1f252e;
+  --error: #ff8a80;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+
+h1 {
+  margin: 0 12px 0 0;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+}
+
+label,
+#summary {
+  color: var(--muted);
+}
+
+select {
+  min-width: 200px;
+  padding: 4px 8px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font: inherit;
+}
+
+main {
+  max-width: 900px;
+  padding: 16px 20px 60px;
+}
+
+#status {
+  margin: 0;
+  color: var(--muted);
+}
+
+#status.error {
+  color: var(--error);
+}
+
+#status:empty {
+  display: none;
+}
+
+/* Each nesting level indents and draws a guide line down its left edge. */
+.children {
+  margin-left: 9px;
+  padding-left: 12px;
+  border-left: 1px solid var(--border);
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.row:hover {
+  background: var(--hover);
+}
+
+summary.row {
+  cursor: pointer;
+  list-style: none;
+}
+
+summary.row::-webkit-details-marker {
+  display: none;
+}
+
+summary.row::before {
+  content: "▸";
+  width: 10px;
+  color: var(--muted);
+}
+
+details[open] > summary.row::before {
+  content: "▾";
+}
+
+/* Files have no arrow, so pad them to line up with folder names. */
+.file::before {
+  content: "";
+  width: 10px;
+}
+
+.folder .name {
+  color: var(--folder);
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.count,
+.size {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.size {
+  margin-left: auto;
+  padding-left: 16px;
+}
